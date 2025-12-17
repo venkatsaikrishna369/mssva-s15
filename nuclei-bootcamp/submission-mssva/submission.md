@@ -59,4 +59,50 @@ The target service exhibits security misconfiguration as critical HTTP security 
 Black-box testing was performed by analyzing HTTP response headers from the target service. A custom Nuclei template was used to detect missing security headers based on response behavior without interacting with application logic or performing intrusive actions.
 
 ## Template File
-ch4-security-headers-misconfig.yaml
+ch4.yaml
+
+## Challenge ID
+CH5
+
+## Target URL
+http://172.16.13.89:9005/
+
+## Finding Summary
+The application exposes default framework-generated error pages when invalid routes are accessed. The presence of default 404 error responses indicates missing custom error handling, resulting in information disclosure about the underlying web framework.
+
+## Detection Method
+Black-box testing was performed by sending a request to a non-existent endpoint and analyzing the error response content. A custom Nuclei template was used to detect default error page behavior based on response characteristics.
+
+## Template File
+ch5.yaml
+
+## Challenge ID
+CH6
+
+## Target URL
+http://127.0.0.1:9020
+
+## Finding Summary
+The application suffers from a state desynchronization issue where required workflow stages are not enforced. A client can directly invoke the commit endpoint without completing intermediate steps, resulting in unauthorized workflow completion and exposure of internal operation details.
+
+## Detection Method
+Black-box testing was performed by initializing a session and directly invoking the commit endpoint without calling the advance endpoint. The server returned a successful response with extended operation details, confirming a workflow bypass.
+
+## Template File
+ch6.yaml
+
+
+## Challenge ID
+CH7
+
+## Target URL
+http://172.16.13.89:9021
+
+## Finding Summary
+The service does not appear to implement explicit access control checks for sensitive endpoint paths. Access decisions rely on route availability rather than a defined authorization or trust enforcement mechanism, indicating an implicit trust-based access model.
+
+## Detection Method
+Black-box testing was performed by requesting commonly sensitive endpoint paths without authentication. A custom Nuclei template was used to detect cases where such endpoints respond successfully instead of explicitly denying access, which would indicate missing access control enforcement.
+
+## Template File
+ch7.yaml

