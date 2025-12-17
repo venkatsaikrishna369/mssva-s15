@@ -1,0 +1,30 @@
+id: ch4-security-headers-misconfig
+
+info:
+  name: Missing HTTP Security Headers
+  author: Venkat
+  severity: medium
+  description: |
+    The target application does not return important HTTP security headers,
+    indicating a security misconfiguration that may expose users to
+    client-side attacks.
+  tags: misconfiguration,headers,blackbox
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}"
+
+    matchers-condition: and
+    matchers:
+      - type: word
+        part: header
+        words:
+          - "Content-Security-Policy"
+        negative: true
+
+      - type: word
+        part: header
+        words:
+          - "X-Frame-Options"
+        negative: true

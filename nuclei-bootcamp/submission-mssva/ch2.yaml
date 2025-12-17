@@ -1,0 +1,26 @@
+id: ch2-insecure-file-download
+
+info:
+  name: Insecure File Download (IDOR)
+  author: Venkat
+  severity: medium
+  description: |
+    The application exposes a file download endpoint without authentication
+    or authorization. Any file present inside the base directory can be
+    accessed directly by supplying its filename.
+  tags: idor,file-disclosure,misconfiguration
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/download?file=flag.txt"
+
+    matchers:
+      - type: status
+        status:
+          - 200
+
+      - type: word
+        part: body
+        words:
+          - "FLAG{"

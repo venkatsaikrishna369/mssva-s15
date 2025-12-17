@@ -1,0 +1,23 @@
+id: ch3-api-idor
+
+info:
+  name: API IDOR via Missing Authorization
+  author: venkat
+  severity: high
+  description: |
+    API allows access to other users' orders
+    by changing the object ID with any Authorization header.
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/api/orders/2"
+    headers:
+      Authorization: test
+
+    matchers:
+      - type: word
+        part: body
+        words:
+          - "mohit"
+          - "phone"

